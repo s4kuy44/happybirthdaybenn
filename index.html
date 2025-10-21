@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tokage Birthday Letter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Press Start 2P for 8-bit font everywhere -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #bae6ff 0%, #fff 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', cursive, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+      cursor: url('tokage-cursor.png') 16 16, auto;
+    }
+    /* Tokage clouds with soft drop shadow */
+    .cloud {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.7;
+      z-index: 0;
+      box-shadow: 0 4px 16px #bae6ff;
+    }
+    .cloud1 { width: 120px; height: 60px; top: 40px; left: 10vw; }
+    .cloud2 { width: 80px; height: 40px; top: 120px; right: 12vw; }
+    .cloud3 { width: 100px; height: 50px; bottom: 60px; left: 18vw; }
+    .cloud4 { width: 60px; height: 30px; bottom: 120px; right: 20vw; }
+    .envelope-container {
+      perspective: 1000px;
+      margin-bottom: 2em;
+      user-select: none;
+      z-index: 1;
+    }
+    .envelope {
+      width: 320px;
+      height: 200px;
+      position: relative;
+      transition: transform 0.6s, box-shadow 0.3s;
+      transform-style: preserve-3d;
+      cursor: url('tokage-cursor.png') 16 16, pointer;
+      border: 6px solid #6ec6f1;
+      box-shadow: 0 0 0 8px #fff, 0 0 0 16px #aee1f9;
+      border-radius: 0;
+      background: #fff;
+    }
+    /* Envelope hover effect */
+    .envelope:hover {
+      box-shadow: 0 0 24px #aee1f9, 0 0 0 8px #fff, 0 0 0 16px #aee1f9;
+      transform: scale(1.03);
+    }
+    .envelope-flap {
+      width: 320px;
+      height: 100px;
+      background: #fff;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-bottom: 6px solid #6ec6f1;
+      border-radius: 0;
+      z-index: 2;
+      transition: transform 0.6s;
+      transform-origin: top center;
+      box-shadow: 0 4px 14px rgba(174,225,249,0.15);
+      pointer-events: none;
+      border-top: 6px solid #aee1f9;
+      border-left: 6px solid #6ec6f1;
+      border-right: 6px solid #6ec6f1;
+    }
+    .envelope.open .envelope-flap {
+      transform: rotateX(-120deg);
+    }
+    .envelope-body {
+      width: 320px;
+      height: 200px;
+      background: #fff;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 0;
+      box-shadow: 0 8px 24px rgba(174,225,249,0.18);
+      z-index: 1;
+      pointer-events: none;
+      border-bottom: 6px solid #6ec6f1;
+      border-left: 6px solid #6ec6f1;
+      border-right: 6px solid #6ec6f1;
+    }
+    .letter {
+      width: 320px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 0 0 8px #aee1f9, 0 0 0 16px #f9f7d9;
+      padding: 1.2em 1em 1em 1em;
+      text-align: center;
+      font-size: 1rem;
+      color: #6ec6f1;
+      position: absolute;
+      top: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.6s;
+      pointer-events: none;
+      border: 6px solid #6ec6f1;
+      z-index: 10;
+    }
+    .letter-message {
+      margin: 0.8em 0 1em 0;
+      font-size: 1em;
+      line-height: 1.5;
+    }
+    .tokage-gif {
+      display: block;
+      margin: 12px auto 0;
+      width: 70px;
+    }
+    .letter.visible {
+      opacity: 1;
+      pointer-events: auto;
+      animation: pop-in 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+    .letter.visible .tokage-gif {
+      opacity: 1;
+    }
+    .open-text {
+      color: #6ec6f1;
+      font-size: 1.1rem;
+      margin-bottom: 1em;
+      text-shadow: 1px 1px 6px #fff;
+      animation: bounce 1.2s infinite alternate;
+      user-select: none;
+      border: 4px solid #aee1f9;
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 0;
+      box-shadow: 0 0 0 8px #f9f7d9;
+    }
+    h2 {
+      color: #6ec6f1;
+      margin-top: 0;
+      font-size: 1.2rem;
+      border-bottom: 4px dashed #aee1f9;
+      padding-bottom: 8px;
+      background: #fff;
+      border-radius: 0;
+      letter-spacing: 2px;
+    }
+    .star {
+      color: #ffe066;
+      font-size: 1.5em;
+      vertical-align: middle;
+      margin: 0 2px;
+      text-shadow: 0 0 4px #fff;
+    }
+    @keyframes pop-in {
+      0% { transform: translateX(-50%) scale(0.7); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+    @keyframes bounce {
+      to { transform: translateY(-8px);}
+    }
+    /* Mobile responsiveness */
+    @media (max-width: 500px) {
+      .envelope, .envelope-flap, .envelope-body, .letter {
+        width: 90vw;
+        max-width: 320px;
+      }
+      .letter {
+        padding: 1em;
+        font-size: 1rem;
+        top: 140px;
+      }
+      .cloud1, .cloud2, .cloud3, .cloud4 {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tokage clouds for extra cuteness -->
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+  <div class="cloud cloud4"></div>
+  <!-- Background music (replace 'your-music.mp3' with your file or URL) -->
+  <audio id="bg-music" src="your-music.mp3" loop></audio>
+  <div class="open-text" id="openText">Click the envelope to open your letter!</div>
+  <div class="envelope-container">
+    <div class="envelope" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body"></div>
+    </div>
+  </div>
+  <div class="letter" id="letter">
+    <h2>HAPPY BIRTHDAY BENNNNN! 🎉</h2>
+    <div class="letter-message">
+      Thanks for being my friend, appreciate you a lot and jiayouss with uni,<br>
+      <br>
+      Love you lots broski!
+    </div>
+    <!-- 8-bit pixel art style Tokage GIF (replace with your favorite pixel art GIF if you want) -->
+    <img src="tokage.gif" alt="Tokage Pixel Art GIF" class="tokage-gif">
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const openText = document.getElementById('openText');
+    const music = document.getElementById('bg-music');
+    let opened = false;
+
+    envelope.addEventListener('click', () => {
+      if (opened) return;
+      envelope.classList.add('open');
+      setTimeout(() => {
+        letter.classList.add('visible');
+        openText.style.display = 'none';
+        confetti({
+          particleCount: 200,
+          spread: 90,
+          origin: { y: 0.6 },
+          colors: ['#bae6ff', '#fff', '#f9f7d9', '#aee1f9', '#6ec6f1', '#ffe066'],
+          shapes: ['square']
+        });
+        // Play music after user interaction
+        music.play();
+      }, 700);
+      opened = true;
+    });
+  </script>
+</body>
+</html>
